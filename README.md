@@ -2,6 +2,10 @@
 
 A photo booth for a party or an event: a guest agrees, takes a photo at the kiosk, picks how it should move, and about 20 seconds later a 3 second loop of their photo plays on a big screen wall. The operator page shows what the event has cost so far, and every guest gets a code to take their loop off the wall. Built on [tbc/mischief-1](https://openrouter.ai/tbc/mischief-1) through OpenRouter.
 
+![A fluffy pink robot with camera-lens eyes and a blue bow tie stands in a pastel storybook street while confetti drifts past, in a 6 second ping-pong loop](media/sample/robot-guest-confetti.gif)
+
+The stand-in guest above is a generated robot ([still](samples/robot-guest.jpg), made with `npm run still`), sent through the booth's queue with `npm run test-run -- samples/robot-guest.jpg --style confetti --sample`: one 3 s 480p clip for $0.015, made into a ping-pong loop.
+
 ## Copy for AI
 
 ```text

@@ -74,7 +74,7 @@ if (values.sample && g.status === "done" && g.loop) {
   const name = basename(photoPath, extname(photoPath));
   await mkdir(out, { recursive: true });
   await copyFile(join(booth.dir(g), g.loop), join(out, `${name}-${style!.id}.mp4`));
-  gif(join(booth.dir(g), g.loop), join(out, `${name}-${style!.id}.gif`), 480, 12);
+  gif(join(booth.dir(g), g.loop), join(out, `${name}-${style!.id}.gif`), 400, 10);
   console.log(`sample: ${join(out, `${name}-${style!.id}.mp4`)} and .gif`);
 }
 console.log(`see it on the wall: npm run dev${values.mock ? ":mock" : ""}, then http://localhost:3000/wall`);

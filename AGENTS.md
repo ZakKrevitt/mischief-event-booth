@@ -50,7 +50,7 @@ Every guest is a job cell with one explicit state, saved in `media/event/event.j
 
 - A submit rejected with a 4xx is free. Sending the same photo again would be rejected again, so the guest fails at no cost, unless the batch guard stopped the booth (401, 402, 403): then every queued guest stays `planned` until the operator fixes the key or credits and presses "Resume sending".
 - A submit that got a 5xx or network error may have started a job with no id we know, so the guest is `failed` at the price-table estimate with a pointer to https://openrouter.ai/activity. The bill counts it.
-- After submit, only a terminal job state fails a guest. A job that failed before completing costs nothing; one that completed and then could not be downloaded (410) was billed, so it keeps its reported cost (or the estimate, marked estimated). Any other poll error (timeout, 429, 5xx, network) leaves it `submitted`, and the booth polls it again 30 s later (`retryMs`).
+- After submit, only a terminal job state fails a guest. A job that failed before completing costs nothing; one that completed and then could not be downloaded (a 410, or any download error after its `expires_at`) was billed, so it keeps its reported cost (or the estimate, marked estimated). Any other poll error (timeout, 429, 5xx, network) leaves it `submitted`, and the booth polls it again 30 s later (`retryMs`).
 - The guard stops new submits at the first 401, 402 or 403, after 3 submits in a row that failed with a 5xx, network error or 429, or after 5 submits that may have been billed.
 - One process owns an event: `booth.pid` refuses a second live process on the same folder. A real event and a `--mock` one never share a folder.
 

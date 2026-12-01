@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The wall</title>
+  <link rel="preload" href="/fonts/bricolage-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="wall">
+  <h1 class="visually-hidden">Moving portraits</h1>
+  <main class="wall-grid" id="grid" aria-live="polite"></main>
+  <p class="wall-empty" id="empty" hidden>Moving portraits from the booth appear here.</p>
+  <p class="wall-offline" id="offline" hidden>Mock mode: placeholder loops, nothing is sent.</p>
+  <script src="/wall.js" type="module"></script>
+</body>
+</html>

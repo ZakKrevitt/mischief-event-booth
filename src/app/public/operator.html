@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Booth operator</title>
+  <link rel="preload" href="/fonts/bricolage-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="operator">
+  <header class="op-bar">
+    <h1>Booth operator</h1>
+    <p class="op-mode" id="mode"></p>
+    <button class="primary" id="pause" type="button" disabled>Pause new photos</button>
+  </header>
+
+  <form class="pin" id="pin-form" hidden>
+    <label for="pin">Operator PIN</label>
+    <input id="pin" type="password" inputmode="numeric" autocomplete="off" required>
+    <button class="primary" type="submit">Open</button>
+    <p class="status error" id="pin-error" role="alert" hidden></p>
+  </form>
+
+  <main class="op-main" id="op" hidden>
+    <p class="stop" id="stopped" role="alert" hidden>
+      <span id="stopped-text"></span>
+      <button class="primary" id="resume-submits" type="button">Resume sending</button>
+    </p>
+
+    <section class="op-bill" aria-label="Cost and queue">
+      <dl>
+        <div><dt>Spent so far</dt><dd id="spent"></dd></div>
+        <div><dt>At OpenRouter now</dt><dd id="inflight"></dd></div>
+        <div><dt>Waiting to send</dt><dd id="waiting"></dd></div>
+        <div><dt>On the wall</dt><dd id="done"></dd></div>
+        <div><dt>Failed</dt><dd id="failed"></dd></div>
+      </dl>
+      <p class="hint" id="price"></p>
+    </section>
+
+    <section class="op-styles" aria-labelledby="styles-title">
+      <h2 id="styles-title">Styles on the kiosk</h2>
+      <div class="toggles" id="styles"></div>
+    </section>
+
+    <section aria-labelledby="guests-title">
+      <h2 id="guests-title">Guests</h2>
+      <div class="table-wrap">
+        <table class="guests">
+          <thead><tr><th scope="col">Time</th><th scope="col">Loop</th><th scope="col">Style</th><th scope="col">State</th><th scope="col">Cost</th><th scope="col">Took</th><th scope="col"><span class="visually-hidden">Remove</span></th></tr></thead>
+          <tbody id="guests"></tbody>
+        </table>
+      </div>
+      <p class="hint" id="no-guests" hidden>No guests yet. Photos from the kiosk show up here.</p>
+    </section>
+
+    <section class="op-end" aria-labelledby="end-title">
+      <h2 id="end-title">End the event</h2>
+      <p>Deletes every photo and loop on this machine and starts a fresh event. Pause first and wait until nothing is at OpenRouter.</p>
+      <button class="danger" id="end" type="button">End event and delete everything</button>
+      <div class="confirm" id="confirm" hidden>
+        <p id="confirm-text"></p>
+        <button class="danger" id="end-yes" type="button">Yes, delete them</button>
+        <button class="quiet" id="end-no" type="button">Keep them</button>
+      </div>
+      <p class="status" id="end-status" role="status" hidden></p>
+    </section>
+  </main>
+  <script src="/operator.js" type="module"></script>
+</body>
+</html>

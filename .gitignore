@@ -1,0 +1,11 @@
+node_modules/
+.env
+.env.*
+!.env.example
+media/probe/
+*.log
+.DS_Store
+media/runs/
+# Guest photos and loops never leave this machine through git.
+media/event/
+media/event-mock/

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Moving portrait booth</title>
+  <link rel="preload" href="/fonts/bricolage-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="kiosk">
+  <main class="kiosk-main">
+    <!-- 1. Consent: nothing is captured until the guest agrees. -->
+    <section class="step" id="consent" aria-labelledby="consent-title">
+      <h1 id="consent-title">Make a 3 second moving portrait</h1>
+      <p class="lede">Take a photo, pick how it moves, and it plays on the big screen a few seconds later.</p>
+      <h2>Before the camera opens</h2>
+      <ul class="facts">
+        <li>Your photo is sent to OpenRouter and its video provider to make the clip.</li>
+        <li>The clip plays on the screen wall for everyone here.</li>
+        <li>Photos and clips are deleted after the event.</li>
+        <li>You get a code to take your clip off the wall at any time.</li>
+        <li>Only the person in front of the camera can be in the photo.</li>
+      </ul>
+      <div class="actions">
+        <button class="primary big" id="agree" type="button">I agree, open the camera</button>
+        <button class="quiet" id="show-remove" type="button">Remove my loop</button>
+      </div>
+      <p class="status" id="paused-note" hidden>The booth is paused for a moment. Ask the host.</p>
+    </section>
+
+    <!-- 2. Camera with a guide that keeps the face in the middle. -->
+    <section class="step" id="camera" aria-labelledby="camera-title" hidden>
+      <h1 id="camera-title" class="visually-hidden">Take your photo</h1>
+      <div class="frame">
+        <video id="preview" autoplay muted playsinline></video>
+        <div class="guide" aria-hidden="true"></div>
+        <p class="count" id="count" aria-live="assertive"></p>
+      </div>
+      <p class="hint">Keep your face inside the outline.</p>
+      <div class="actions">
+        <button class="primary big" id="shoot" type="button">Take photo</button>
+        <button class="quiet" id="cancel-camera" type="button">Cancel</button>
+      </div>
+      <p class="status error" id="camera-error" role="alert" hidden></p>
+    </section>
+
+    <!-- 3. Review the photo and pick a style. -->
+    <section class="step" id="review" aria-labelledby="review-title" hidden>
+      <h1 id="review-title">How should it move?</h1>
+      <div class="frame" id="shot"></div>
+      <fieldset class="styles" id="styles">
+        <legend class="visually-hidden">Motion style</legend>
+      </fieldset>
+      <div class="actions">
+        <button class="primary big" id="send" type="button">Send to the wall</button>
+        <button class="quiet" id="retake" type="button">Retake</button>
+      </div>
+      <p class="status error" id="send-error" role="alert" hidden></p>
+    </section>
+
+    <!-- 4. The code. -->
+    <section class="step" id="done" aria-labelledby="done-title" hidden>
+      <h1 id="done-title">You're on your way to the wall</h1>
+      <p class="lede" id="done-wait"></p>
+      <p class="code-label">Your code to remove it later</p>
+      <p class="code" id="code"></p>
+      <p class="hint">Take a photo of this code, or write it down. Enter it here at any time during the event to take your loop off the wall.</p>
+      <div class="actions">
+        <button class="primary big" id="finish" type="button">Done</button>
+      </div>
+    </section>
+
+    <!-- Remove by code. -->
+    <section class="step" id="remove" aria-labelledby="remove-title" hidden>
+      <h1 id="remove-title">Remove my loop</h1>
+      <form id="remove-form" class="remove-form">
+        <label for="remove-code">Your code</label>
+        <input id="remove-code" name="code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="7" placeholder="ABC-123" required>
+        <div class="actions">
+          <button class="primary big" type="submit">Remove it</button>
+          <button class="quiet" id="cancel-remove" type="button">Back</button>
+        </div>
+      </form>
+      <p class="status" id="remove-status" role="status" hidden></p>
+    </section>
+  </main>
+  <canvas id="grab" hidden></canvas>
+  <script src="/kiosk.js" type="module"></script>
+</body>
+</html>

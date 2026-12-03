@@ -9,3 +9,4 @@ media/runs/
 # Guest photos and loops never leave this machine through git.
 media/event/
 media/event-mock/
+/node_modules

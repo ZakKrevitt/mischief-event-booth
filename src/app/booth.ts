@@ -166,7 +166,7 @@ export class Booth {
   }
 
   private async remove(guest: Guest): Promise<void> {
-    if (this.inFlight.has(guest.id)) {
+    if (this.inFlight.has(guest.id) || guest.status === "submitted") {
       // The job is at OpenRouter (or being sent): keep the record so its cost is counted. Once
       // the submit is done the photo is no longer needed and goes now; a photo still being
       // uploaded goes with everything else the moment the submit returns.
@@ -212,7 +212,8 @@ export class Booth {
    * while jobs are at OpenRouter, so a paid clip is never orphaned mid-flight.
    */
   async endEvent(): Promise<{ deleted: number; spentUsd: number }> {
-    if (this.inFlight.size > 0) throw new BoothError(`${this.inFlight.size} clips are still at OpenRouter. Pause, wait for them to land, then end the event.`);
+    const pending = this.state.guests.filter((g) => g.status === "submitted" || this.inFlight.has(g.id)).length;
+    if (pending > 0) throw new BoothError(`${pending} clips are still at OpenRouter. Pause, wait for them to land, then end the event.`);
     const bill = this.bill();
     const deleted = this.state.guests.length;
     await rm(join(this.root, "guests"), { recursive: true, force: true });

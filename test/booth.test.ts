@@ -190,3 +190,24 @@ test("an offline event and a real one never share a folder", async () => {
   const { root } = await booth(e);
   await assert.rejects(Booth.open(root, { engine: e, loops: false, offline: true }), /real event/);
 });
+
+
+test("cooling paid guests cannot be orphaned by ending or removing them", async () => {
+  const timeout = new MischiefError("Timed out", undefined, undefined, undefined, "poll");
+  const first = fakeEngine({ poll: () => timeout });
+  const { b, root } = await booth(first.e);
+  const g = await b.addGuest(JPEG, "wave");
+  await b.idle(); // no active worker, but the paid job is waiting for the next poll
+  assert.equal(g.status, "submitted");
+  await assert.rejects(b.endEvent(), /still at OpenRouter/);
+  await b.removeById(g.id);
+  assert.equal(b.state.guests[0]?.job_id, g.job_id);
+  assert.equal(b.state.guests[0]?.removed, true);
+  assert.equal(existsSync(join(root, "guests", g.id, "photo.jpg")), false);
+  const second = fakeEngine();
+  const { b: restarted } = await booth(second.e, root);
+  await restarted.idle();
+  assert.equal(second.calls.submits, 0);
+  assert.equal(restarted.state.guests.length, 0);
+  assert.equal(restarted.bill().spentUsd, 0.015);
+});

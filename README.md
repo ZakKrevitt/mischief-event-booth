@@ -127,7 +127,6 @@ src/app/public/        kiosk, wall and operator pages
 scripts/               test-run and still commands
 prompts/               the prompt for the robot stand-in guest
 AGENTS.md              for coding agents: API facts, states, privacy, how to extend
-DESIGN.md              the pages' design brief
 ```
 
 ## Keys
